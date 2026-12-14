@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+@theme {
+  --color-ink: #101216;
+  --color-panel: #17191e;
+  --color-panel-2: #1e2128;
+  --color-panel-3: #262a33;
+  --color-line: rgb(209 219 255 / 0.09);
+  --color-line-strong: rgb(209 219 255 / 0.16);
+  --color-paper: #ffffff;
+  --color-muted: rgb(209 219 255 / 0.7);
+  --color-faint: rgb(209 219 255 / 0.56);
+  --color-live: #5fd38d;
+  --color-accent: #ff6a2b;
+  --color-on-accent: #1b0b02;
+
+  --font-sans: var(--font-sans-face), system-ui, sans-serif;
+  --font-serif: var(--font-serif-face), Georgia, serif;
+
+  --radius-panel: 32px;
+  --radius-card: 24px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --wash: 16 18 22;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Light theme: the same tokens, turned over. "paper" is always the text color. */
+[data-theme="light"] {
+  color-scheme: light;
+  --wash: 246 247 249;
+  --color-ink: #f6f7f9;
+  --color-panel: #ffffff;
+  --color-panel-2: #eef0f4;
+  --color-panel-3: #dfe3ea;
+  --color-line: rgb(20 24 40 / 0.09);
+  --color-line-strong: rgb(20 24 40 / 0.17);
+  --color-paper: #101216;
+  --color-muted: rgb(28 32 48 / 0.82);
+  --color-faint: rgb(28 32 48 / 0.64);
+  --color-live: #23a35a;
+  /* Orange is for the dark theme only; light stays neutral. */
+  --color-accent: #101216;
+  --color-on-accent: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Theme switch: the new theme grows out of the toggle as a circle. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 0));
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  scrollbar-color: var(--color-panel-3) var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.font-serif {
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-muted);
+  outline-offset: 3px;
+}
+
+/* The hero field shows focus on its whole rounded bar instead. */
+#project:focus-visible {
+  outline: none;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-panel-3);
+  border: 3px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+.film-grain {
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The closing scene: a quiet panel with a soft orange light along its lower edge. */
+.scene-orange {
+  background-image:
+    radial-gradient(75% 45% at 50% 108%, rgb(255 106 43 / 0.3), transparent 72%);
+  box-shadow: inset 0 -1px 0 rgb(255 150 90 / 0.7);
+}
+[data-theme="light"] .scene-orange {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* Caret for the typing message box. */
+@keyframes caret {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.caret {
+  animation: caret 1.1s steps(1) infinite;
+}
+
+/* Hero background wall: each column loops half its height. */
+@keyframes wall-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.wall-col {
+  animation: wall-up 70s linear infinite;
+  will-change: transform;
+}
+.wall-col-down {
+  animation-direction: reverse;
+}
+
+/* Availability dot. */
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.ping {
+  animation: ping 1.8s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ping,
+  .caret,
+  .wall-col {
+    animation: none;
+  }
 }
