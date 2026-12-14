@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Omar Abo Mouslam, portfolio
 
-## Getting Started
+The portfolio site of a software developer in Giza, Egypt.
 
-First, run the development server:
+Live: https://omar-mouslam.vercel.app
+
+## What is on the page
+
+- **Hero** with a moving wall of screens and a message box that opens WhatsApp.
+- **Things I've built**: project panels that stack on scroll. Each opens a dialog with its screens and tech.
+- **Styles I can build for you**: six style samples drawn in code. They are not client projects.
+- **Tools**: filter by kind and drag the cards to reorder them.
+- **About** and **Contact**.
+- Light and dark themes. The dark theme uses an orange accent, the light theme stays neutral.
+
+## Stack
+
+Next.js (App Router), React, TypeScript, Tailwind CSS v4 and Framer Motion.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Name, contact details, projects, tools | `src/data/profile.ts` |
+| Project screens | `src/components/Previews.tsx` |
+| Style samples | `src/components/StylePreviews.tsx` |
+| Sample photos | `src/components/Photo.tsx` |
+| First Man Salon System screenshots | `public/work/firstman/` |
+| Colours and themes | `src/app/globals.css` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The `liveUrl` field on a project adds a button to the live system in its dialog.
 
-## Learn More
+## Screens
 
-To learn more about Next.js, take a look at the following resources:
+The First Man Salon System screens are screenshots of its sign-in page. The other project screens are drawn illustrations. Sample photos come from [Unsplash](https://unsplash.com) under the Unsplash License.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The site runs on Vercel. Once the GitHub repository is connected to the Vercel project, every push to `main` deploys it. Without that connection:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx vercel deploy --prod
+```
