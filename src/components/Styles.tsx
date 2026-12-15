@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { whatsappLink } from "@/data/profile";
 import { type StyleSample, StylePreview, styleSamples, styleScreens } from "./StylePreviews";
 import { ArrowUpRight } from "./Icons";
+import { Scaled } from "./Screens";
 import { BrandIcon } from "./BrandIcons";
 import { type Showcase, ShowcaseModal } from "./ShowcaseModal";
 
@@ -68,10 +69,12 @@ export function Styles() {
                 <motion.div
                   layoutId={`style-${s.id}-preview`}
                   transition={{ duration: 0.55, ease }}
-                  className="aspect-[4/3] rounded-[24px] p-6 sm:p-8"
+                  className="rounded-[24px] p-3 sm:p-4"
                 >
-                  <div className="h-full w-full transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
-                    <StylePreview id={s.id} />
+                  <div className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-y-1.5 group-hover:scale-[1.03]">
+                    <Scaled>
+                      <StylePreview id={s.id} />
+                    </Scaled>
                   </div>
                 </motion.div>
               </motion.div>
