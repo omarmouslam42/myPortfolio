@@ -43,19 +43,6 @@ export function Styles() {
         >
           Styles I can build for you
         </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.6 }}
-          transition={{ duration: 0.8, ease, delay: 0.1 }}
-          className="max-w-[46ch] text-muted"
-        >
-          Pick a look you like and I&rsquo;ll build your site in it. These are style samples inspired by the{" "}
-          <a href="https://styles.refero.design/" target="_blank" rel="noopener noreferrer" className="underline hover:text-paper">
-            Refero Styles
-          </a>{" "}
-          library, not client projects.
-        </motion.p>
       </div>
 
       <ul className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
