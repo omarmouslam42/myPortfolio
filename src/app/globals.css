@@ -218,3 +218,8 @@ a {
   font-variation-settings: normal;
   line-height: 1.25;
 }
+
+/* Arabic letters hang lower and rise higher than Latin ones, so the rotating word needs a taller window. */
+:lang(ar) .hero-rotor {
+  height: 1.5em;
+}

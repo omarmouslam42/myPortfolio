@@ -99,7 +99,7 @@ export function Hero() {
               </motion.span>
             ))}
           </span>
-          <span aria-hidden="true" className="relative block h-[1.08em] overflow-hidden">
+          <span aria-hidden="true" className="hero-rotor relative block h-[1.08em] overflow-hidden">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={heroWords[wordIndex]}
