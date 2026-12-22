@@ -109,9 +109,22 @@ export function Header() {
         <a
           href="#top"
           aria-label={`${t.person.name}, ${t.nav.backToTop}`}
-          className="group grid size-10 place-items-center rounded-full bg-paper font-serif text-[1.3rem] leading-none text-ink no-underline transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-[-12deg]"
+          className="group grid size-10 place-items-center rounded-full bg-[#101216] no-underline transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-[-40deg]"
         >
-          O
+          <svg viewBox="0 0 64 64" className="size-full" aria-hidden="true">
+            <circle
+              cx="32"
+              cy="32"
+              r="15"
+              fill="none"
+              strokeWidth="8"
+              strokeLinecap="round"
+              strokeDasharray="78 16.2"
+              transform="rotate(-14 32 32)"
+              className="stroke-[#ff6a2b] light:stroke-[#f6f4ee]"
+            />
+            <circle cx="43.5" cy="20.5" r="3.2" className="fill-[#f6f4ee]" />
+          </svg>
         </a>
 
         <ul className="hidden items-center px-1 md:flex" onMouseLeave={() => setHovered(null)}>
