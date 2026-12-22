@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#101216"/>
-  <path fill="#f6f4ee" fill-rule="evenodd" d="M32 12a17 20 0 1 1 0 40a17 20 0 1 1 0-40ZM32 15.500a9.500 16.500 0 1 0 0 33a9.500 16.500 0 1 0 0-33Z"/>
+  <rect width="64" height="64" rx="15" fill="#101216"/>
+  <circle cx="32" cy="32" r="15" fill="none" stroke="#ff6a2b" stroke-width="8" stroke-linecap="round" stroke-dasharray="78 16.2" transform="rotate(-14 32 32)"/>
+  <circle cx="43.5" cy="20.5" r="3.2" fill="#f6f4ee"/>
 </svg>
