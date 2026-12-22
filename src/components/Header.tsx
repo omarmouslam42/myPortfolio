@@ -14,7 +14,7 @@ const links = [
 ];
 
 function ThemeToggle() {
-  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const toggle = () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "light" ? "dark" : "light";
     const apply = () => {
@@ -25,9 +25,7 @@ function ThemeToggle() {
     };
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || reduce) return apply();
-    const r = e.currentTarget.getBoundingClientRect();
-    root.style.setProperty("--reveal-x", `${r.left + r.width / 2}px`);
-    root.style.setProperty("--reveal-y", `${r.top + r.height / 2}px`);
+    root.dataset.sweep = next === "light" ? "up" : "down";
     document.startViewTransition(apply);
   };
 
