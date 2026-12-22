@@ -48,6 +48,9 @@ function LangSwitch() {
       hrefLang={lang === "en" ? "ar" : "en"}
       lang={lang === "en" ? "ar" : "en"}
       aria-label={other.aria}
+      onClick={() => {
+        document.cookie = `lang=${lang === "en" ? "ar" : "en"}; path=/; max-age=31536000; samesite=lax`;
+      }}
       className="grid h-10 min-w-10 place-items-center rounded-full px-2.5 text-[0.9rem] font-medium text-muted no-underline transition-colors hover:bg-paper/[0.07] hover:text-paper"
     >
       {other.label}
