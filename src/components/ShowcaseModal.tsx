@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Close } from "./Icons";
+import { useI18n } from "@/i18n/I18n";
 import { Scaled, type Screen } from "./Screens";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -30,6 +31,7 @@ const slide = {
 };
 
 export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () => void }) {
+  const { t, rtl } = useI18n();
   const [[index, dir], setPage] = useState<[number, number]>([0, 0]);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -122,7 +124,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                 </AnimatePresence>
               </Scaled>
 
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between sm:inset-x-4 sm:bottom-4">
+              <div dir="ltr" className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between sm:inset-x-4 sm:bottom-4">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={index}
@@ -144,7 +146,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                   <button
                     type="button"
                     onClick={() => go(-1)}
-                    aria-label="Previous screen"
+                    aria-label={t.modal.prev}
                     className="grid size-9 cursor-pointer place-items-center rounded-full bg-ink/80 text-paper backdrop-blur transition-transform duration-300 hover:-translate-x-0.5"
                   >
                     <ChevronLeft className="size-[18px]" />
@@ -152,7 +154,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                   <button
                     type="button"
                     onClick={() => go(1)}
-                    aria-label="Next screen"
+                    aria-label={t.modal.next}
                     className="grid size-9 cursor-pointer place-items-center rounded-full bg-ink/80 text-paper backdrop-blur transition-transform duration-300 hover:translate-x-0.5"
                   >
                     <ChevronRight className="size-[18px]" />
@@ -161,7 +163,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
               </div>
             </motion.div>
 
-            <div role="tablist" aria-label="Screens" className="mt-3 flex gap-2.5 overflow-x-auto pb-1">
+            <div dir="ltr" role="tablist" aria-label={t.modal.screens} className="mt-3 flex gap-2.5 overflow-x-auto pb-1">
               {item.screens.map((s, i) => (
                 <button
                   key={s.label}
@@ -169,7 +171,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                   role="tab"
                   aria-selected={i === index}
                   onClick={() => jump(i)}
-                  className="group/thumb w-28 shrink-0 cursor-pointer text-left sm:w-36"
+                  className="group/thumb w-28 shrink-0 cursor-pointer text-start sm:w-36"
                 >
                   <span className="relative block rounded-[14px] bg-panel-2 p-1.5">
                     {i === index && (
@@ -198,7 +200,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8, transition: { duration: 0.15 } }}
             transition={{ duration: 0.5, ease, delay: 0.18 }}
-            className="flex flex-col px-3 pt-2 pb-5 sm:px-5 lg:pt-6 lg:pr-14"
+            className="flex flex-col px-3 pt-2 pb-5 sm:px-5 lg:pt-6 lg:pe-14"
           >
             <div className="flex items-center gap-4">
               {item.icon}
@@ -216,7 +218,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                 {item.features.map((f, i) => (
                   <motion.li
                     key={f}
-                    initial={{ opacity: 0, x: -8 }}
+                    initial={{ opacity: 0, x: rtl ? 8 : -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.4, ease, delay: 0.25 + i * 0.05 }}
                     className="flex items-start gap-2.5"
@@ -277,8 +279,8 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Close"
-          className="absolute top-5 right-5 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-ink/80 text-paper backdrop-blur transition-transform duration-300 hover:rotate-90 sm:top-6 sm:right-6"
+          aria-label={t.modal.close}
+          className="absolute end-5 top-5 z-10 grid size-10 cursor-pointer place-items-center rounded-full bg-ink/80 text-paper backdrop-blur transition-transform duration-300 hover:rotate-90 sm:end-6 sm:top-6"
         >
           <Close className="size-5" />
         </button>

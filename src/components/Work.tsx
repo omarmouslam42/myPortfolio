@@ -3,6 +3,8 @@
 import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion, type MotionValue, useScroll, useTransform } from "framer-motion";
 import { type Project, projects, whatsappLink } from "@/data/profile";
+import { useI18n } from "@/i18n/I18n";
+import type { Dict } from "@/i18n/dict";
 import { ProjectPreview, projectScreens } from "./Previews";
 import { ArrowUpRight } from "./Icons";
 import { BrandIcon } from "./BrandIcons";
@@ -20,7 +22,11 @@ const accent: Record<string, string> = {
   shop: "255 122 69",
 };
 
-function toShowcase(p: Project): Showcase {
+/** The project with its Arabic text laid over it, when there is any. */
+const localized = (p: Project, t: Dict): Project => ({ ...p, ...t.work.projects[p.id], category: (t.work.categories[p.category] ?? p.category) as Project["category"] });
+
+function toShowcase(raw: Project, t: Dict): Showcase {
+  const p = localized(raw, t);
   return {
     key: `work-${p.id}`,
     title: p.name,
@@ -28,17 +34,17 @@ function toShowcase(p: Project): Showcase {
     description: p.summary,
     icon: <BrandIcon id={p.id} size="lg" />,
     features: p.features,
-    screens: projectScreens[p.id] ?? [],
-    techLabel: "Tech used",
+    screens: (projectScreens[p.id] ?? []).map((s) => ({ ...s, label: t.work.screens[s.label] ?? s.label })),
+    techLabel: t.work.techLabel,
     tech: p.stack,
-    cta: { href: whatsappLink(`Hi Omar, I saw your ${p.name} and I want something similar.`), label: "I want something like this" },
-    secondary: p.liveUrl ? { href: p.liveUrl, label: "Open the live system" } : undefined,
-    note: p.screenshots ? "Real screenshots from the live system." : "These screens are drawn illustrations, not screenshots.",
+    cta: { href: whatsappLink(t.wa.project(p.name)), label: t.work.cta },
+    secondary: p.liveUrl ? { href: p.liveUrl, label: t.work.live } : undefined,
+    note: p.screenshots ? t.work.noteReal : t.work.noteDrawn,
   };
 }
 
 function ProjectPanel({
-  p,
+  p: raw,
   i,
   total,
   progress,
@@ -50,6 +56,8 @@ function ProjectPanel({
   progress: MotionValue<number>;
   onOpen: () => void;
 }) {
+  const { t } = useI18n();
+  const p = localized(raw, t);
   // As the panels after this one slide over it, it sinks back a little.
   const start = i / total;
   const scale = useTransform(progress, [start, 1], [1, 1 - (total - 1 - i) * 0.035]);
@@ -102,7 +110,7 @@ function ProjectPanel({
               onClick={onOpen}
               className="group/btn mt-auto inline-flex cursor-pointer items-center gap-2 self-start rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-[1.04] active:scale-[0.97]"
             >
-              See the screens
+              {t.work.open}
               <ArrowUpRight className="size-4 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </button>
           </div>
@@ -110,7 +118,7 @@ function ProjectPanel({
           <button
             type="button"
             onClick={onOpen}
-            aria-label={`Open ${p.name} screens`}
+            aria-label={t.work.openAria(p.name)}
             className="group relative min-h-[300px] cursor-pointer overflow-hidden bg-panel-2 md:min-h-0"
           >
             <span
@@ -122,7 +130,7 @@ function ProjectPanel({
               transition={{ duration: 0.55, ease }}
               className="absolute inset-6 flex items-center sm:inset-10"
             >
-              <div className="aspect-[4/3] w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-2 group-hover:scale-[1.03] [&>*]:shadow-[0_40px_70px_-30px_rgb(0_0_0/0.55)]">
+              <div dir="ltr" className="aspect-[4/3] w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:-translate-y-2 group-hover:scale-[1.03] [&>*]:shadow-[0_40px_70px_-30px_rgb(0_0_0/0.55)]">
                 <ProjectPreview id={p.id} />
               </div>
             </motion.div>
@@ -135,6 +143,7 @@ function ProjectPanel({
 }
 
 export function Work() {
+  const { t } = useI18n();
   const [selected, setSelected] = useState<string | null>(null);
   const current = projects.find((p) => p.id === selected) ?? null;
   const close = useCallback(() => setSelected(null), []);
@@ -152,7 +161,7 @@ export function Work() {
           transition={{ duration: 0.8, ease }}
           className="font-serif text-[clamp(2.2rem,4.6vw,3.6rem)] leading-[1.05]"
         >
-          Things I&rsquo;ve built
+          {t.work.title}
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 16 }}
@@ -161,7 +170,7 @@ export function Work() {
           transition={{ duration: 0.8, ease, delay: 0.1 }}
           className="max-w-[38ch] text-muted"
         >
-          Systems, stores, websites and apps. Open any project to walk through its screens.
+          {t.work.intro}
         </motion.p>
       </div>
 
@@ -179,26 +188,26 @@ export function Work() {
       </ul>
 
       <motion.a
-        href={whatsappLink("Hi Omar, I have a project for you.")}
+        href={whatsappLink(t.wa.work)}
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.8, ease }}
-        className="group mt-10 flex flex-col items-center justify-center gap-5 rounded-[36px] border border-dashed border-line-strong px-8 py-14 text-center no-underline transition-colors duration-300 hover:border-paper/40 hover:bg-panel sm:flex-row sm:gap-7 sm:text-left"
+        className="group mt-10 flex flex-col items-center justify-center gap-5 rounded-[36px] border border-dashed border-line-strong px-8 py-14 text-center no-underline transition-colors duration-300 hover:border-paper/40 hover:bg-panel sm:flex-row sm:gap-7 sm:text-start"
       >
         <span className="grid size-14 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 group-hover:scale-110">
           <ArrowUpRight className="size-6" />
         </span>
         <span>
-          <span className="block font-serif text-[1.9rem] leading-tight">Your project next</span>
-          <span className="mt-1 block text-muted">Tell me what you need on WhatsApp</span>
+          <span className="block font-serif text-[1.9rem] leading-tight">{t.work.next}</span>
+          <span className="mt-1 block text-muted">{t.work.nextHint}</span>
         </span>
       </motion.a>
 
       <AnimatePresence>
-        {current && <ShowcaseModal key={current.id} item={toShowcase(current)} onClose={close} />}
+        {current && <ShowcaseModal key={current.id} item={toShowcase(current, t)} onClose={close} />}
       </AnimatePresence>
     </section>
   );

@@ -51,7 +51,7 @@ export function HeroWall() {
   }, [mx, my, reduce]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden [perspective:1300px]">
+    <div aria-hidden="true" dir="ltr" className="pointer-events-none absolute inset-0 overflow-hidden [perspective:1300px]">
       <motion.div
         initial={{ opacity: 0, scale: 1.12 }}
         animate={{ opacity: 1, scale: 1 }}

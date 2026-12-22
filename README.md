@@ -31,6 +31,7 @@ npm run lint
 | What | Where |
 | --- | --- |
 | Name, contact details, projects, tools | `src/data/profile.ts` |
+| Every sentence, in English and Arabic (the Arabic site is at `/ar`) | `src/i18n/dict.ts` |
 | Project screens | `src/components/Previews.tsx` |
 | Style samples | `src/components/StylePreviews.tsx` |
 | Sample photos | `src/components/Photo.tsx` |

@@ -16,8 +16,8 @@
   --color-accent: #ff6a2b;
   --color-on-accent: #1b0b02;
 
-  --font-sans: var(--font-sans-face), system-ui, sans-serif;
-  --font-serif: var(--font-serif-face), Georgia, serif;
+  --font-sans: var(--font-sans-face), var(--font-ar-sans, system-ui), system-ui, sans-serif;
+  --font-serif: var(--font-serif-face), var(--font-ar-serif, Georgia), Georgia, serif;
 
   --radius-panel: 32px;
   --radius-card: 24px;
@@ -206,4 +206,15 @@ a {
   .wall-col {
     animation: none;
   }
+}
+
+/* Arabic letters join, so any letter-spacing (even a tight one) breaks the words apart. */
+:lang(ar),
+:lang(ar) * {
+  letter-spacing: 0 !important;
+}
+
+:lang(ar) .font-serif {
+  font-variation-settings: normal;
+  line-height: 1.25;
 }

@@ -1,19 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { whatsappLink } from "@/data/profile";
+import { useI18n } from "@/i18n/I18n";
 import { Moon, Sun } from "./Icons";
 
-const links = [
-  { href: "#work", label: "Work" },
-  { href: "#styles", label: "Styles" },
-  { href: "#tools", label: "Tools" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
+const hrefs = ["#work", "#styles", "#tools", "#about", "#contact"] as const;
 
 function ThemeToggle() {
+  const { t } = useI18n();
   const toggle = () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "light" ? "dark" : "light";
@@ -33,7 +30,7 @@ function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Switch between light and dark mode"
+      aria-label={t.nav.theme}
       className="group grid size-10 cursor-pointer place-items-center rounded-full text-muted transition-colors hover:bg-paper/[0.07] hover:text-paper"
     >
       <Sun className="size-[19px] transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 light:hidden" />
@@ -42,7 +39,25 @@ function ThemeToggle() {
   );
 }
 
+function LangSwitch() {
+  const { lang, t } = useI18n();
+  const other = t.nav.switchTo;
+  return (
+    <Link
+      href={lang === "en" ? "/ar" : "/"}
+      hrefLang={lang === "en" ? "ar" : "en"}
+      lang={lang === "en" ? "ar" : "en"}
+      aria-label={other.aria}
+      className="grid h-10 min-w-10 place-items-center rounded-full px-2.5 text-[0.9rem] font-medium text-muted no-underline transition-colors hover:bg-paper/[0.07] hover:text-paper"
+    >
+      {other.label}
+    </Link>
+  );
+}
+
 export function Header() {
+  const { t } = useI18n();
+  const links = hrefs.map((href) => ({ href, label: t.nav.links[href.slice(1) as keyof typeof t.nav.links] }));
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,8 +72,8 @@ export function Header() {
 
   // Mark the link of the section in view.
   useEffect(() => {
-    const sections = links
-      .map((l) => document.querySelector<HTMLElement>(l.href))
+    const sections = hrefs
+      .map((h) => document.querySelector<HTMLElement>(h))
       .filter((el): el is HTMLElement => !!el);
     const io = new IntersectionObserver(
       (entries) => {
@@ -80,7 +95,7 @@ export function Header() {
       className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-5"
     >
       <motion.nav
-        aria-label="Main"
+        aria-label={t.nav.label}
         layout
         className={`pointer-events-auto flex items-center gap-1 rounded-full border p-1.5 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
@@ -90,7 +105,7 @@ export function Header() {
       >
         <a
           href="#top"
-          aria-label="Omar Abo Mouslam, back to top"
+          aria-label={`${t.person.name}, ${t.nav.backToTop}`}
           className="group grid size-10 place-items-center rounded-full bg-paper font-serif text-[1.3rem] leading-none text-ink no-underline transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-[-12deg]"
         >
           O
@@ -122,13 +137,14 @@ export function Header() {
 
         <span className="mx-1 hidden h-5 w-px bg-line-strong md:block" aria-hidden="true" />
         <ThemeToggle />
+        <LangSwitch />
         <a
-          href={whatsappLink("Hi Omar, I'd like to talk about a project.")}
+          href={whatsappLink(t.wa.generic)}
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-full bg-accent px-5 py-2.5 text-[0.94rem] font-medium text-on-accent no-underline transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-[1.04] active:scale-[0.97]"
         >
-          Hire me
+          {t.nav.hire}
         </a>
       </motion.nav>
     </motion.header>

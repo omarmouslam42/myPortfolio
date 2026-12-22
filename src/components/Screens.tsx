@@ -25,7 +25,7 @@ export function Scaled({ children, className = "" }: { children: React.ReactNode
   }, []);
 
   return (
-    <div ref={ref} className={`relative aspect-[4/3] w-full ${className}`}>
+    <div ref={ref} dir="ltr" className={`relative aspect-[4/3] w-full ${className}`}>
       <div
         className="absolute top-0 left-0 origin-top-left"
         style={{ width: CANVAS_W, height: CANVAS_H, transform: `scale(${scale})`, opacity: scale ? 1 : 0 }}

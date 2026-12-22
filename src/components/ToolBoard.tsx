@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useDragControls } from "framer-motion";
 import { type ToolKind, tools } from "@/data/profile";
+import { useI18n } from "@/i18n/I18n";
 import { Grip } from "./Icons";
 
 type Tool = (typeof tools)[number];
@@ -30,6 +31,7 @@ function Tile({
   onDragOver: (from: string, x: number, y: number) => void;
   onDragState: (dragging: boolean) => void;
 }) {
+  const { t } = useI18n();
   const controls = useDragControls();
   const [dragging, setDragging] = useState(false);
 
@@ -77,12 +79,12 @@ function Tile({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold tracking-[-0.02em]">{tool.name}</span>
-        <span className="block truncate text-[0.88rem] text-muted">{tool.use}</span>
+        <span className="block truncate text-[0.88rem] text-muted">{t.tools.uses[tool.use] ?? tool.use}</span>
       </span>
       <span
         aria-hidden="true"
         onPointerDown={(e) => controls.start(e)}
-        className="-mr-1 grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-full text-faint transition-colors hover:text-paper"
+        className="-me-1 grid size-8 shrink-0 cursor-grab touch-none place-items-center rounded-full text-faint transition-colors hover:text-paper"
       >
         <Grip className="size-[18px]" />
       </span>
@@ -95,6 +97,7 @@ function Tile({
  * to rearrange the board; everything else slides out of the way.
  */
 export function ToolBoard() {
+  const { t } = useI18n();
   const [order, setOrder] = useState(tools);
   const [active, setActive] = useState<ToolKind | null>(null);
   const last = useRef<string | null>(null);
@@ -137,7 +140,7 @@ export function ToolBoard() {
           {active === null && (
             <motion.span layoutId="tool-filter" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
           )}
-          <span className="relative">All</span>
+          <span className="relative">{t.tools.all}</span>
         </button>
         {kinds.map((k) => (
           <button
@@ -150,7 +153,7 @@ export function ToolBoard() {
               <motion.span layoutId="tool-filter" className="absolute inset-0 rounded-full bg-paper" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
             )}
             <span className="relative size-2 rounded-full" style={{ background: kindColor[k] }} />
-            <span className="relative">{k}</span>
+            <span className="relative">{t.tools.kinds[k] ?? k}</span>
           </button>
         ))}
       </div>
