@@ -14,6 +14,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 /** One accent per project, used for the glow behind its screen. */
 const accent: Record<string, string> = {
+  roma: "184 153 107",
   fmsystem: "212 176 106",
   barber: "214 180 121",
   mobile: "15 157 107",
@@ -39,7 +40,7 @@ function toShowcase(raw: Project, t: Dict): Showcase {
     tech: p.stack,
     cta: { href: whatsappLink(t.wa.project(p.name)), label: t.work.cta },
     secondary: p.liveUrl ? { href: p.liveUrl, label: t.work.live } : undefined,
-    note: p.screenshots ? t.work.noteReal : t.work.noteDrawn,
+    note: p.localBuild ? t.work.noteLocal : p.screenshots ? t.work.noteReal : t.work.noteDrawn,
   };
 }
 

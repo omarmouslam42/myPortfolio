@@ -57,6 +57,7 @@ export type Dict = {
     live: string;
     noteReal: string;
     noteDrawn: string;
+    noteLocal: string;
     projects: Record<string, ProjectText>;
     screens: Record<string, string>;
   };
@@ -155,6 +156,7 @@ export const en: Dict = {
     live: "Open the live system",
     noteReal: "Real screenshots from the live system.",
     noteDrawn: "These screens are drawn illustrations, not screenshots.",
+    noteLocal: "Real screenshots of the site before it goes live. The project images are 3D designs, not photos.",
     projects: {},
     screens: {},
   },
@@ -264,7 +266,20 @@ export const ar: Dict = {
     live: "افتح النظام المباشر",
     noteReal: "لقطات شاشة حقيقية من النظام المباشر.",
     noteDrawn: "هذه الشاشات رسومات توضيحية وليست لقطات شاشة.",
+    noteLocal: "لقطات شاشة حقيقية للموقع قبل إطلاقه. صور المشاريع تصاميم ثلاثية الأبعاد وليست صورًا فوتوغرافية.",
     projects: {
+      roma: {
+        name: "Roma Design House",
+        tagline: "موقع لشركة تصميم داخلي وتشطيبات",
+        summary:
+          "موقع بالعربية والإنجليزية لشركة Roma Design House للتصميم الداخلي والتشطيبات في 6 أكتوبر. يسحب الزائر خطًّا ليقارن بين الرسم ثنائي الأبعاد والتصميم ثلاثي الأبعاد، ويتصفح المشاريع، ويرسل طلب استشارة.",
+        features: [
+          "عربي وإنجليزي، فاتح وداكن",
+          "اسحب لتقارن بين الرسم 2D والتصميم 3D",
+          "معرض للمشاريع",
+          "نموذج طلب استشارة وخريطة",
+        ],
+      },
       barber: {
         name: "First Man Barber Shop",
         tagline: "موقع لصالون حلاقة مع حجز عبر الإنترنت",
@@ -351,6 +366,9 @@ export const ar: Dict = {
       "Phone shop": "متجر على الهاتف",
       Shop: "المتجر",
       "Our story": "قصتنا",
+      "2D to 3D": "من 2D إلى 3D",
+      "3D plan": "مخطط 3D",
+      Projects: "المشاريع",
     },
   },
   styles: {

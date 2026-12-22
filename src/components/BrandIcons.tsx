@@ -147,6 +147,15 @@ const defs: Record<string, IconDef> = {
       </>
     ),
   },
+  roma: {
+    bg: "linear-gradient(160deg,#1d2c3a 0%,#101a24 85%)",
+    glyph: (
+      <>
+        <rect x="12.5" y="12.5" width="23" height="23" rx="1.5" fill="none" stroke="#b8996b" strokeWidth="2" />
+        <path d="M18 34V15h7.2a4.6 4.6 0 0 1 0 9.2H18M24.5 24.2 31 34" fill="none" stroke="#d8c29b" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  },
   barber: {
     bg: "linear-gradient(160deg,#34322e 0%,#0f0f0e 85%)",
     glyph: (

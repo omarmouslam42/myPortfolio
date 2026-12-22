@@ -48,9 +48,28 @@ export type Project = {
   liveUrl?: string;
   /** True when the screens are real screenshots, not drawings. */
   screenshots?: boolean;
+  /** True when the screenshots come from a build that is not live yet. */
+  localBuild?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    id: "roma",
+    name: "Roma Design House",
+    tagline: "A website for an interior design and finishing company",
+    category: "Websites",
+    summary:
+      "A website in Arabic and English for Roma Design House, an interior design and finishing company in 6th of October. Visitors drag a line to compare a 2D drawing with the 3D design, browse the projects, and send a request for a consultation.",
+    features: [
+      "Arabic and English, light and dark",
+      "Drag to compare the 2D drawing and the 3D design",
+      "Project gallery",
+      "Consultation request form and map",
+    ],
+    stack: ["Next.js"],
+    screenshots: true,
+    localBuild: true,
+  },
   // Added at the owner's request; edit the wording to match the real projects.
   {
     id: "barber",

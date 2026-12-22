@@ -760,6 +760,22 @@ function Shot({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+function RomaHome() {
+  return <Shot src="/work/roma/home.jpg" alt="Roma Design House home page" />;
+}
+
+function RomaCompare() {
+  return <Shot src="/work/roma/compare.jpg" alt="Slider comparing a 2D drawing with the 3D design" />;
+}
+
+function RomaPlan() {
+  return <Shot src="/work/roma/plan3d.jpg" alt="A furnished 3D floor plan" />;
+}
+
+function RomaProjects() {
+  return <Shot src="/work/roma/projects.jpg" alt="Roma Design House projects" />;
+}
+
 function FmLogin() {
   return <Shot src="/work/firstman/login.jpg" alt="First Man Salon System sign-in page" />;
 }
@@ -778,6 +794,7 @@ function FmLoginMobile() {
 }
 
 const map: Record<string, () => React.ReactElement> = {
+  roma: RomaHome,
   fmsystem: FmLogin,
   barber: BarberHome,
   mobile: AppHome,
@@ -792,6 +809,12 @@ export function ProjectPreview({ id }: { id: string }) {
 }
 
 export const projectScreens: Record<string, Screen[]> = {
+  roma: [
+    { label: "Home", C: RomaHome },
+    { label: "2D to 3D", C: RomaCompare },
+    { label: "3D plan", C: RomaPlan },
+    { label: "Projects", C: RomaProjects },
+  ],
   fmsystem: [
     { label: "Sign in", C: FmLogin },
     { label: "Sign in on a phone", C: FmLoginMobile },
