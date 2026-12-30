@@ -35,14 +35,15 @@ npm run lint
 | Project screens | `src/components/Previews.tsx` |
 | Style samples | `src/components/StylePreviews.tsx` |
 | Sample photos | `src/components/Photo.tsx` |
+| Roma Design House screenshots | `public/work/roma/` |
 | First Man Salon System screenshots | `public/work/firstman/` |
 | Colours and themes | `src/app/globals.css` |
 
-The `liveUrl` field on a project adds a button to the live system in its dialog.
+The `liveUrl` field on a project adds a button to the live site or system in its dialog. For projects in the "Websites" category the address also shows on the card.
 
 ## Screens
 
-The First Man Salon System screens are screenshots of its sign-in page. The other project screens are drawn illustrations. Sample photos come from [Unsplash](https://unsplash.com) under the Unsplash License.
+The Roma Design House screens are screenshots of [its live site](https://www.romadesignhouse.com). The First Man Salon System screens are screenshots of its sign-in page. The other project screens are drawn illustrations. Sample photos come from [Unsplash](https://unsplash.com) under the Unsplash License.
 
 ## Deploy
 

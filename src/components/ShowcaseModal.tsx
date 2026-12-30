@@ -135,7 +135,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                     className="rounded-full bg-ink/80 px-3 py-1 text-[0.85rem] text-paper backdrop-blur"
                     aria-live="polite"
                   >
-                    {item.screens[index].label}
+                    <bdi>{item.screens[index].label}</bdi>
                     <span className="text-faint">
                       {" "}
                       {index + 1}/{count}
@@ -171,7 +171,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                   role="tab"
                   aria-selected={i === index}
                   onClick={() => jump(i)}
-                  className="group/thumb w-28 shrink-0 cursor-pointer text-start sm:w-36"
+                  className="group/thumb w-28 shrink-0 cursor-pointer text-start sm:w-36 sm:min-w-24 sm:shrink"
                 >
                   <span className="relative block rounded-[14px] bg-panel-2 p-1.5">
                     {i === index && (
@@ -188,7 +188,7 @@ export function ShowcaseModal({ item, onClose }: { item: Showcase; onClose: () =
                     </span>
                   </span>
                   <span className={`mt-1.5 block truncate text-[0.85rem] ${i === index ? "text-paper" : "text-faint"}`}>
-                    {s.label}
+                    <bdi>{s.label}</bdi>
                   </span>
                 </button>
               ))}

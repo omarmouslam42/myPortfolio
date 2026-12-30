@@ -55,9 +55,10 @@ export type Dict = {
     techLabel: string;
     cta: string;
     live: string;
+    liveSite: string;
     noteReal: string;
+    noteSite: string;
     noteDrawn: string;
-    noteLocal: string;
     projects: Record<string, ProjectText>;
     screens: Record<string, string>;
   };
@@ -154,9 +155,10 @@ export const en: Dict = {
     techLabel: "Tech used",
     cta: "I want something like this",
     live: "Open the live system",
+    liveSite: "Open the live site",
     noteReal: "Real screenshots from the live system.",
+    noteSite: "Real screenshots from the live site.",
     noteDrawn: "These screens are drawn illustrations, not screenshots.",
-    noteLocal: "Real screenshots of the site before it goes live. The project images are 3D designs, not photos.",
     projects: {},
     screens: {},
   },
@@ -264,20 +266,22 @@ export const ar: Dict = {
     techLabel: "التقنيات المستخدمة",
     cta: "أريد شيئًا مثل هذا",
     live: "افتح النظام المباشر",
+    liveSite: "افتح الموقع المباشر",
     noteReal: "لقطات شاشة حقيقية من النظام المباشر.",
+    noteSite: "لقطات شاشة حقيقية من الموقع المباشر.",
     noteDrawn: "هذه الشاشات رسومات توضيحية وليست لقطات شاشة.",
-    noteLocal: "لقطات شاشة حقيقية للموقع قبل إطلاقه. صور المشاريع تصاميم ثلاثية الأبعاد وليست صورًا فوتوغرافية.",
     projects: {
       roma: {
         name: "Roma Design House",
         tagline: "موقع لشركة تصميم داخلي وتشطيبات",
         summary:
-          "موقع بالعربية والإنجليزية لشركة Roma Design House للتصميم الداخلي والتشطيبات في 6 أكتوبر. يسحب الزائر خطًّا ليقارن بين الرسم ثنائي الأبعاد والتصميم ثلاثي الأبعاد، ويتصفح المشاريع، ويرسل طلب استشارة.",
+          "موقع شركة Roma Design House للتصميم الداخلي والتشطيبات في 6 أكتوبر. شقة ثلاثية الأبعاد تُبنى أمام الزائر أثناء التمرير، وشريط يقارن بين الرسم ثنائي الأبعاد والتصميم ثلاثي الأبعاد، وطلب استشارة بنموذج أو عبر واتساب.",
         features: [
           "عربي وإنجليزي، فاتح وداكن",
-          "اسحب لتقارن بين الرسم 2D والتصميم 3D",
-          "معرض للمشاريع",
-          "نموذج طلب استشارة وخريطة",
+          "شقة 3D تُبنى أثناء التمرير",
+          "اسحب لتقارن بين الرسم والتصميم",
+          "معارض تصاميم 3D للمنازل ولمكان تجاري",
+          "طلب استشارة بنموذج أو عبر واتساب",
         ],
       },
       barber: {
@@ -367,8 +371,9 @@ export const ar: Dict = {
       Shop: "المتجر",
       "Our story": "قصتنا",
       "2D to 3D": "من 2D إلى 3D",
-      "3D plan": "مخطط 3D",
-      Projects: "المشاريع",
+      "3D apartment": "شقة 3D",
+      Designs: "التصاميم",
+      "On a phone": "على الهاتف",
     },
   },
   styles: {

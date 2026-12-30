@@ -26,6 +26,9 @@ const accent: Record<string, string> = {
 /** The project with its Arabic text laid over it, when there is any. */
 const localized = (p: Project, t: Dict): Project => ({ ...p, ...t.work.projects[p.id], category: (t.work.categories[p.category] ?? p.category) as Project["category"] });
 
+/** A public website, as opposed to a system that opens on a sign-in page. */
+const isSite = (raw: Project) => raw.category === "Websites";
+
 function toShowcase(raw: Project, t: Dict): Showcase {
   const p = localized(raw, t);
   return {
@@ -39,8 +42,8 @@ function toShowcase(raw: Project, t: Dict): Showcase {
     techLabel: t.work.techLabel,
     tech: p.stack,
     cta: { href: whatsappLink(t.wa.project(p.name)), label: t.work.cta },
-    secondary: p.liveUrl ? { href: p.liveUrl, label: t.work.live } : undefined,
-    note: p.localBuild ? t.work.noteLocal : p.screenshots ? t.work.noteReal : t.work.noteDrawn,
+    secondary: p.liveUrl ? { href: p.liveUrl, label: isSite(raw) ? t.work.liveSite : t.work.live } : undefined,
+    note: !p.screenshots ? t.work.noteDrawn : isSite(raw) ? t.work.noteSite : t.work.noteReal,
   };
 }
 
@@ -80,7 +83,7 @@ function ProjectPanel({
           transition={{ duration: 0.55, ease }}
           className="relative grid h-full overflow-hidden rounded-[36px] border border-line bg-panel shadow-[0_30px_60px_-30px_rgb(0_0_0/0.45)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)]"
         >
-          <div className="flex flex-col gap-6 p-7 sm:p-10">
+          <div className="flex flex-col gap-6 p-7 sm:p-10 md:p-7 lg:p-10">
             <div className="flex items-center gap-3.5">
               <BrandIcon id={p.id} size="lg" />
               <span className="rounded-full border border-line-strong px-3 py-1 text-[0.85rem] text-muted">{p.category}</span>
@@ -97,8 +100,9 @@ function ProjectPanel({
                 </li>
               ))}
             </ul>
+            {/* Left out where the fixed-height card has no room for it. The dialog always lists it. */}
             {p.stack.length > 0 && (
-              <ul className="flex flex-wrap gap-1.5">
+              <ul className="flex flex-wrap gap-1.5 md:max-lg:hidden md:[@media(max-height:680px)]:hidden">
                 {p.stack.map((t) => (
                   <li key={t} className="rounded-full bg-panel-2 px-3 py-1 text-[0.85rem] text-muted">
                     {t}
@@ -106,14 +110,27 @@ function ProjectPanel({
                 ))}
               </ul>
             )}
-            <button
-              type="button"
-              onClick={onOpen}
-              className="group/btn mt-auto inline-flex cursor-pointer items-center gap-2 self-start rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-[1.04] active:scale-[0.97]"
-            >
-              {t.work.open}
-              <ArrowUpRight className="size-4 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-            </button>
+            <div className="mt-auto flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={onOpen}
+                className="group/btn inline-flex cursor-pointer items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-medium text-on-accent transition-transform duration-300 ease-[var(--ease-out-expo)] hover:scale-[1.04] active:scale-[0.97]"
+              >
+                {t.work.open}
+                <ArrowUpRight className="size-4 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+              </button>
+              {p.liveUrl && isSite(raw) && (
+                <a
+                  href={p.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/site inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-paper no-underline transition-[background-color] duration-300 hover:bg-paper/5"
+                >
+                  <span dir="ltr">{new URL(p.liveUrl).hostname.replace(/^www\./, "")}</span>
+                  <ArrowUpRight className="size-4 transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5" />
+                </a>
+              )}
+            </div>
           </div>
 
           <button

@@ -743,7 +743,7 @@ function AppAccount() {
   );
 }
 
-/* First Man Salon System: real screenshots of the live app. */
+/* Roma Design House and First Man Salon System: real screenshots of the live sites. */
 function Shot({ src, alt }: { src: string; alt: string }) {
   return (
     <Chrome bg="#080e1a" bar="#111a2b" dark>
@@ -764,16 +764,34 @@ function RomaHome() {
   return <Shot src="/work/roma/home.jpg" alt="Roma Design House home page" />;
 }
 
+function RomaDesigns() {
+  return <Shot src="/work/roma/designs.jpg" alt="Gallery of villa designs on the Roma Design House site" />;
+}
+
+function RomaApartment() {
+  return <Shot src="/work/roma/apartment.jpg" alt="A furnished 3D apartment seen from above, beside the list of services" />;
+}
+
 function RomaCompare() {
   return <Shot src="/work/roma/compare.jpg" alt="Slider comparing a 2D drawing with the 3D design" />;
 }
 
-function RomaPlan() {
-  return <Shot src="/work/roma/plan3d.jpg" alt="A furnished 3D floor plan" />;
-}
-
-function RomaProjects() {
-  return <Shot src="/work/roma/projects.jpg" alt="Roma Design House projects" />;
+function RomaPhone() {
+  const fill = "-mt-4 h-[calc(100%+16px)] w-full object-cover object-top";
+  return (
+    <Scaled>
+      <PhonePair>
+        <Phone bg="#303a43">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
+          <img src="/work/roma/phone-home.jpg" alt="Roma Design House home page on a phone" loading="lazy" decoding="async" className={fill} draggable={false} />
+        </Phone>
+        <Phone bg="#111f2b">
+          {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot */}
+          <img src="/work/roma/phone-designs.jpg" alt="Villa designs on a phone" loading="lazy" decoding="async" className={fill} draggable={false} />
+        </Phone>
+      </PhonePair>
+    </Scaled>
+  );
 }
 
 function FmLogin() {
@@ -811,9 +829,10 @@ export function ProjectPreview({ id }: { id: string }) {
 export const projectScreens: Record<string, Screen[]> = {
   roma: [
     { label: "Home", C: RomaHome },
+    { label: "Designs", C: RomaDesigns },
+    { label: "3D apartment", C: RomaApartment },
     { label: "2D to 3D", C: RomaCompare },
-    { label: "3D plan", C: RomaPlan },
-    { label: "Projects", C: RomaProjects },
+    { label: "On a phone", C: RomaPhone },
   ],
   fmsystem: [
     { label: "Sign in", C: FmLogin },

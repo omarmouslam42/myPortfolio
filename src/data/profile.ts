@@ -45,11 +45,10 @@ export type Project = {
   summary: string;
   features: string[];
   stack: string[];
+  /** Linked in the dialog. For the "Websites" category it is linked on the card too. */
   liveUrl?: string;
   /** True when the screens are real screenshots, not drawings. */
   screenshots?: boolean;
-  /** True when the screenshots come from a build that is not live yet. */
-  localBuild?: boolean;
 };
 
 export const projects: Project[] = [
@@ -59,16 +58,18 @@ export const projects: Project[] = [
     tagline: "A website for an interior design and finishing company",
     category: "Websites",
     summary:
-      "A website in Arabic and English for Roma Design House, an interior design and finishing company in 6th of October. Visitors drag a line to compare a 2D drawing with the 3D design, browse the projects, and send a request for a consultation.",
+      "The website of Roma Design House, an interior design and finishing company in 6th of October. A 3D apartment builds itself as you scroll, a slider compares the 2D drawing with the 3D design, and visitors ask for a consultation through a form or WhatsApp.",
     features: [
       "Arabic and English, light and dark",
-      "Drag to compare the 2D drawing and the 3D design",
-      "Project gallery",
-      "Consultation request form and map",
+      "A 3D apartment that builds as you scroll",
+      "Drag to compare the drawing and the design",
+      "3D design galleries for homes and a commercial space",
+      "Consultation requests by form or WhatsApp",
     ],
-    stack: ["Next.js"],
+    // Read from the live site itself: response headers, CSS and the page's own scripts.
+    stack: ["Next.js", "Tailwind CSS", "Framer Motion", "Three.js"],
+    liveUrl: "https://www.romadesignhouse.com",
     screenshots: true,
-    localBuild: true,
   },
   // Added at the owner's request; edit the wording to match the real projects.
   {
